@@ -514,8 +514,19 @@ function initApp() {
         dom.extra.addEventListener('click', addExtraSet);
 
         dom.abort.addEventListener('click', function () {
-            if (state.completedSets > 0 && !window.confirm('Workout abbrechen? Der Fortschritt geht verloren.')) return;
-            goMenu();
+            if (state.completedSets === 0) {
+                goMenu();
+                return;
+            }
+            UI.confirmDialog({
+                title: 'Workout abbrechen?',
+                message: 'Der Fortschritt geht verloren.',
+                confirmLabel: 'Workout beenden',
+                cancelLabel: 'Weitermachen',
+                danger: true
+            }).then(function (confirmed) {
+                if (confirmed) goMenu();
+            });
         });
 
         document.querySelectorAll('[data-action="menu"]').forEach(function (btn) {

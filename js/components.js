@@ -179,6 +179,89 @@ export function createSlideshow(stage, captionNode) {
 }
 
 
+/* ---------- Bestätigungs-Banner (ersetzt window.confirm) ---------- */
+
+let openDialog = null;
+
+/**
+ * Zeigt einen Banner am unteren Bildschirmrand und gibt ein Promise<boolean> zurück.
+ * true = bestätigt, false = abgebrochen (Button, Escape oder Tipp neben den Banner).
+ */
+export function confirmDialog(options) {
+    if (openDialog) return openDialog;
+
+    const config = Object.assign({
+        title: 'Bist du sicher?',
+        message: '',
+        confirmLabel: 'Bestätigen',
+        cancelLabel: 'Abbrechen',
+        danger: false
+    }, options);
+
+    openDialog = new Promise((resolve) => {
+        const previousFocus = document.activeElement;
+        const app = document.querySelector('.app');
+
+        const cancelBtn = el('button', { type: 'button', class: 'btn-secondary', text: config.cancelLabel });
+        const confirmBtn = el('button', {
+            type: 'button',
+            class: 'btn-primary' + (config.danger ? ' is-danger' : ''),
+            text: config.confirmLabel
+        });
+
+        const panel = el('div', {
+            class: 'dialog frame',
+            role: 'alertdialog',
+            'aria-modal': 'true',
+            'aria-labelledby': 'dialog-title',
+            'aria-describedby': 'dialog-text'
+        }, [
+            el('h2', { id: 'dialog-title', text: config.title }),
+            el('p', { id: 'dialog-text', text: config.message }),
+            el('div', { class: 'dialog-actions' }, [cancelBtn, confirmBtn])
+        ]);
+
+        const backdrop = el('div', { class: 'dialog-backdrop' }, [panel]);
+
+        function close(result) {
+            document.removeEventListener('keydown', onKeydown, true);
+            if (app) app.inert = false;
+            backdrop.classList.add('is-closing');
+            setTimeout(() => backdrop.remove(), 180);
+            if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus({ preventScroll: true });
+            openDialog = null;
+            resolve(result);
+        }
+
+        function onKeydown(event) {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                close(false);
+            } else if (event.key === 'Tab') {
+                /* Fokus bleibt im Banner */
+                const focusable = [cancelBtn, confirmBtn];
+                const index = focusable.indexOf(document.activeElement);
+                event.preventDefault();
+                const next = event.shiftKey ? index - 1 : index + 1;
+                focusable[(next + focusable.length) % focusable.length].focus();
+            }
+        }
+
+        cancelBtn.addEventListener('click', () => close(false));
+        confirmBtn.addEventListener('click', () => close(true));
+        backdrop.addEventListener('click', (event) => {
+            if (event.target === backdrop) close(false);
+        });
+        document.addEventListener('keydown', onKeydown, true);
+
+        if (app) app.inert = true;
+        document.body.appendChild(backdrop);
+        cancelBtn.focus({ preventScroll: true });
+    });
+
+    return openDialog;
+}
+
 /* ---------- Footer (auf allen Seiten gleich) ---------- */
 
 /* Rechtstexte liegen in src/legal/. Neue Seite ergänzen: Eintrag hier hinzufügen. */
