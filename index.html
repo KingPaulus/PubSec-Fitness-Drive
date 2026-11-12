@@ -1,41 +1,131 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>PubSec-Fitness-Drive</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>PubSec Fitness Drive</title>
+    <meta name="description" content="Bodyweight-Workouts mit Pausen-Timer und Bildershow im PubSec-Terminal-Look.">
 
-    <!-- CSS für sofortiges Styling -->
-    <link rel="stylesheet" href="css/style.css">
+    <meta name="theme-color" content="#090d16">
+    <meta name="color-scheme" content="dark">
+    <link rel="manifest" href="/manifest.webmanifest">
 
-    <!-- Lädt alle Meta-Tags, Favicons und den Footer automatisch -->
-    <script src="js/components.js"></script>
+    <link rel="icon" href="/images/icons/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/icons/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PubSec Fitness">
+
+    <link rel="stylesheet" href="/fonts/fonts.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <script type="module" src="/js/main.js"></script>
 </head>
-<body>
+<body data-phase="idle">
+<div class="app">
+    <main class="views">
 
-<div class="app-viewport">
-    <header>
-        <div class="badge">SPECIAL OPERATIONS</div>
-        <h1>PubSec-Fitness-Drive</h1>
-    </header>
+        <!-- Menü -->
+        <section class="view" id="view-menu" aria-labelledby="menu-title">
+            <header class="page-head">
+                <span class="badge">PUBSEC SECURE SYSTEM</span>
+                <h1 id="menu-title">PubSec Fitness Drive</h1>
+            </header>
 
-    <div class="content">
-        <!-- Zhu Yuan Hero Banner -->
-        <div class="hero-card">
-            <img src="public/zhuyuan_hero.png" alt="Zhu Yuan">
-        </div>
+            <div class="hero frame">
+                <img src="/images/hero/zhu-yuan.webp" alt="Zhu Yuan im PubSec-Einsatzanzug" width="960" height="960" fetchpriority="high">
+            </div>
 
-        <h2 style="font-size: 1rem; color: var(--text-muted); margin-top: 8px;">PROGRAMM WÄHLEN</h2>
+            <h2 class="section-title">Programm wählen</h2>
+            <div class="program-list" id="program-list"></div>
 
-        <!-- Programmliste -->
-        <div id="programList" style="display: flex; flex-direction: column; gap: 12px;"></div>
-    </div>
+            <div id="pause-slot-menu"></div>
+        </section>
 
-    <!-- Automatisch befüllter Footer -->
-    <div id="appFooter"></div>
+        <!-- Workout -->
+        <section class="view" id="view-workout" aria-label="Workout" hidden>
+            <div class="topbar">
+                <button class="btn-ghost" id="btn-abort" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Abbrechen
+                </button>
+                <span class="badge" id="workout-badge"></span>
+                <button class="icon-btn" id="btn-sound" type="button" aria-pressed="true" aria-label="Signalton ausschalten"></button>
+            </div>
+
+            <div class="workout-head">
+                <h1 id="workout-title">Workout</h1>
+                <div class="meters">
+                    <div>
+                        <div class="meter-row"><span>Gesamtfortschritt</span><span id="total-text">0 %</span></div>
+                        <div class="bar" id="total-track" role="progressbar" aria-label="Gesamtfortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                            <div class="bar-fill" id="total-bar"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="meter-row"><span>Satzfortschritt</span><span id="set-text">Satz 1 von 3</span></div>
+                        <div class="bar" id="set-track" role="progressbar" aria-label="Satzfortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                            <div class="bar-fill is-set" id="set-bar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage frame" id="stage">
+                <img class="stage-img" alt="" decoding="async">
+                <img class="stage-img" alt="" decoding="async">
+                <p class="stage-caption" id="stage-caption" hidden></p>
+            </div>
+
+            <div class="exercise-info">
+                <h2 id="exercise-name">Übung</h2>
+                <p class="exercise-target" id="exercise-target"></p>
+            </div>
+
+            <div class="core-wrap">
+                <button class="core" id="core-btn" type="button">
+                    <svg class="core-ring" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+                        <circle class="core-track" cx="80" cy="80" r="70"/>
+                        <circle class="core-progress" id="core-progress" cx="80" cy="80" r="70" transform="rotate(-90 80 80)"/>
+                    </svg>
+                    <span class="core-label" id="core-label">Satz</span>
+                    <span class="core-value" id="core-value">Satz beenden</span>
+                </button>
+                <p class="core-hint" id="core-hint"></p>
+            </div>
+
+            <div class="dock">
+                <button class="btn-dashed" id="btn-extra" type="button" hidden>Satz beenden und Zusatzsatz anhängen</button>
+                <div id="pause-slot-workout"></div>
+            </div>
+        </section>
+
+        <!-- Abschluss -->
+        <section class="view finish" id="view-finish" aria-label="Abschluss" hidden>
+            <div class="finish-core">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h1>Mission abgeschlossen</h1>
+            <p class="finish-text">Einsatzprotokoll gespeichert. Gute Arbeit, Agent.</p>
+
+            <div class="finish-stats">
+                <div class="finish-stat"><strong id="finish-sets">0</strong><span>Sätze</span></div>
+                <div class="finish-stat"><strong id="finish-exercises">0</strong><span>Übungen</span></div>
+                <div class="finish-stat"><strong id="finish-minutes">0</strong><span>Minuten</span></div>
+            </div>
+
+            <button class="btn-primary" type="button" data-action="menu">Zurück zum Hauptmenü</button>
+        </section>
+    </main>
+
+    <footer class="app-footer" id="app-footer"></footer>
+    <p class="sr-only" id="sr-status" role="status" aria-live="polite"></p>
 </div>
 
-<script src="js/programs.js"></script>
-<script src="js/main.js"></script>
+<noscript>
+    <p style="padding:24px;color:#f8fafc;text-align:center">Für diese App ist JavaScript erforderlich.</p>
+</noscript>
 </body>
 </html>

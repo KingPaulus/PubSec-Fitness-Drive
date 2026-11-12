@@ -1,8 +1,9 @@
 /* ==========================================================================
-   SF PRO DISPLAY
+   SF Pro, lokal geladen. Pfade sind relativ zu dieser Datei (fonts/).
+   Funktioniert per file:// und auf Vercel gleichermaßen.
    ========================================================================== */
 
-/* Regular (400) */
+/* ---- SF Pro Display (Überschriften, Zahlen) ---- */
 @font-face {
     font-family: 'SF Pro Display';
     src: url('./sf-pro/sf-pro-display_regular.woff2') format('woff2');
@@ -11,7 +12,6 @@
     font-display: swap;
 }
 
-/* Medium (500) */
 @font-face {
     font-family: 'SF Pro Display';
     src: url('./sf-pro/sf-pro-display_medium.woff2') format('woff2');
@@ -20,7 +20,6 @@
     font-display: swap;
 }
 
-/* Semibold (600) */
 @font-face {
     font-family: 'SF Pro Display';
     src: url('./sf-pro/sf-pro-display_semibold.woff2') format('woff2');
@@ -29,7 +28,6 @@
     font-display: swap;
 }
 
-/* Bold (700) */
 @font-face {
     font-family: 'SF Pro Display';
     src: url('./sf-pro/sf-pro-display_bold.woff2') format('woff2');
@@ -38,11 +36,7 @@
     font-display: swap;
 }
 
-/* ==========================================================================
-   SF PRO TEXT
-   ========================================================================== */
-
-/* Light (300) */
+/* ---- SF Pro Text (Fließtext, Labels) ---- */
 @font-face {
     font-family: 'SF Pro Text';
     src: url('./sf-pro/sf-pro-text_light.woff') format('woff');
@@ -51,7 +45,6 @@
     font-display: swap;
 }
 
-/* Regular (400) */
 @font-face {
     font-family: 'SF Pro Text';
     src: url('./sf-pro/sf-pro-text_regular.woff2') format('woff2');
@@ -60,7 +53,6 @@
     font-display: swap;
 }
 
-/* Semibold (600) */
 @font-face {
     font-family: 'SF Pro Text';
     src: url('./sf-pro/sf-pro-text_semibold.woff2') format('woff2');
