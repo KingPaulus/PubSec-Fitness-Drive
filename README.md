@@ -1,7 +1,38 @@
-# PubSec Fitness Drive
+<h2 align="center">
+  PubSec-Fitness-Drive<br/>
+  <a href="https://github.com/KingPaulus" target="_blank">King Paulus</a>
+</h2>
+<div align="center">
+  <img alt="Demo" src="./images/doku/readme-img.png" />
+</div>
 
-Bodyweight-Workouts mit Pausen-Timer und Bildershow im PubSec-Terminal-Look.
-Reines HTML5, CSS3 und Vanilla-JavaScript (ES-Module), keine Build-Tools.
+
+<center>
+
+[![forthebadge](https://forthebadge.com/images/badges/built-with-love.svg)](https://forthebadge.com) &nbsp;
+[![forthebadge](https://forthebadge.com/images/badges/made-with-javascript.svg)](https://forthebadge.com) &nbsp;
+[![forthebadge](https://forthebadge.com/images/badges/open-source.svg)](https://forthebadge.com) &nbsp;
+
+</center>
+
+
+Eine mobile-optimierte, progressive Web-App (PWA) für Fitness-Protokolle und Bodyweight-Training, inspiriert vom futuristischen Cyberpunk- / PubSec-Aesthetic (*Zenless Zone Zero*).
+
+Die App wurde speziell für die Nutzung auf Smartphones (optimiert für **iPhone 15**) entwickelt. Sie kommt komplett **ohne Backend** aus und läuft direkt als performante, statische Web-Anwendung.
+
+---
+
+## 🚀 Features
+
+- **Cyberpunk / Cyan-Glow Interface:** Hochwertiges, dunkles Sci-Fi-Theme mit custom Animationen und dem interaktiven "Core Drive" Button.
+- **Duale Fortschrittsanzeige:** Visualisierung des Gesamtfortschritts über die komplette Trainingseinheit sowie des aktuellen Satz-Fortschritts.
+- **Flexible Trainingstypen:**
+    - **Satz-basierte Übungen (`reps`):** Unterstützung dynamischer Satzfolgen mit der Option, spontan einen 4. Extra-Satz hinzuzufügen.
+    - **Zeit-basierte Übungen (`hold`):** Integrierter Countdown-Timer für statische Halte-Übungen (z. B. Plank, L-Sit) mit direktem Übergang in die Pause.
+- **Dynamischer Pause-Modus:** Variable Pausenzeiten (60s / 90s) mit zufällig wechselnden Recovery-Screens.
+- **PWA-Ready:** Kann direkt auf dem Home-Screen deines iPhones als App installiert werden.
+
+---
 
 ## Lokal starten
 
@@ -46,18 +77,34 @@ PubSec-Fitness-Drive/
     └── icons/
 ```
 
-## Rechtstexte bearbeiten
 
-Die Texte stehen direkt in `legal/impressum.html`, `datenschutz.html` und `agb.html`,
-zwischen den Kommentaren "TEXT BEARBEITEN". Alle Platzhalter in eckigen Klammern ersetzen.
-Die Footer-Links stehen in `FOOTER_LINKS` in `js/components.js`.
+## 🛠️ Anleitung: Neue Übungen & Programme hinzufügen
 
-## Neues Workout ergänzen
+Das gesamte Training wird zentral über die Datei `js/programs.js` gesteuert. Du musst keine HTML-Dateien anpassen, um neue Programme oder Übungen hinzuzufügen.
 
-In `js/programs.js` einen weiteren `registerProgram({...})`-Block anfügen.
-Bilder nach `images/exercises/` legen (WebP, 16:9, ca. 960 px breit).
+### 1. Bilder ablegen
+Lege das Bild für deine neue Übung im Ordner `public/` ab (z. B. `public/meine_uebung.png`).
 
-## Deployment auf Vercel
+### 2. Eintrag in `js/programs.js` anpassen
+Öffne `js/programs.js` und erstelle ein neues Programm oder ergänze ein bestehendes
 
-Repository verbinden, kein Build-Befehl und kein Ausgabeordner nötig. Vercel liefert `404.html` automatisch für unbekannte Adressen.
-Neue Dateien, die offline laufen sollen, in die Liste `ASSETS` in `sw.js` eintragen und `CACHE_VERSION` erhöhen.
+
+### Parameter-Erklärung für Übungen:
+
+| Parameter | Typ | Beschreibung |
+| :--- | :--- | :--- |
+| `name` | String | Name der Übung (z. B. `"Liegestützen"`). |
+| `target` | String | Anzeigetext für das Übungsziel (z. B. `"10 - 15 Wiederholungen"` oder `"20 Sekunden halten"`). |
+| `type` | String | `"reps"` für Standard-Sätze oder `"hold"` für Zeit-Countdowns. |
+| `sets` | Number | Anzahl der vorgesehenen Sätze (z. B. `3` oder `1`). |
+| `allowOptional` | Boolean | `true`, wenn nach Satz 3 ein optinaler 4. Satz angeboten werden darf. |
+| `holdSeconds` | Number | *(Nur bei `type: "hold"`)* Dauer des Timers in Sekunden. |
+| `image` | String | Relativer Pfad zum Bild im `public/`-Ordner. |
+
+---
+
+## 🤖 KI-Unterstützung
+
+Dieses Projekt wurde mit Unterstützung von **Google Gemini** & **Claude** (KI-gestützter Assistent) konzipiert, entwickelt und optimiert.
+
+*PUBSEC SPECIAL OPERATIONS • NEW ERIDU DIVISION*
